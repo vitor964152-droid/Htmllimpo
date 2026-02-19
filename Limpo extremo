@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lipo Extremo - Resultados em 30 Dias | Pague na Entrega</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .urgency-bar {
+            background: linear-gradient(90deg, #ff006e, #ff4d00);
+            padding: 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            animation: pulse 2s infinite;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(147,51,234,0.3) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .badge-destaque {
+            display: inline-block;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(147,51,234,0.4);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(147,51,234,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #c084fc;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .product-showcase {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .product-img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(147,51,234,0.4);
+            animation: float 3s ease-in-out infinite;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: #ff006e;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 5px 20px rgba(255,0,110,0.5);
+            animation: bounce 1s infinite;
+        }
+
+        .badge-1 { top: 10%; right: 10%; }
+        .badge-2 { bottom: 20%; left: 5%; background: #10b981; }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .social-proof-bar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid rgba(147,51,234,0.3);
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .proof-text {
+            font-size: 14px;
+            color: #e9d5ff;
+        }
+
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(147,51,234,0.2), rgba(236,72,153,0.2));
+            border: 2px solid #9333ea;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fbbf24;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .time-box {
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+
+        .time-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #c084fc;
+        }
+
+        .urgency-text {
+            color: #ff006e;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .price-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255,0,110,0.1), rgba(147,51,234,0.1));
+            border-radius: 20px;
+            border: 2px solid rgba(255,0,110,0.3);
+        }
+
+        .price-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #10b981;
+            text-shadow: 0 0 20px rgba(16,185,129,0.5);
+            margin-bottom: 10px;
+        }
+
+        .installments {
+            font-size: 16px;
+            color: #c084fc;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 25px 40px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(16,185,129,0.4);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(16,185,129,0.6);
+        }
+
+        .cta-subtext {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .guarantee-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .before-after {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(147,51,234,0.3);
+            transition: transform 0.3s;
+        }
+
+        .result-card:hover {
+            transform: scale(1.02);
+        }
+
+        .result-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .result-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .result-name {
+            font-weight: 700;
+            color: #c084fc;
+            margin-bottom: 5px;
+        }
+
+        .result-weight {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #10b981;
+        }
+
+        .delivery-proof {
+            background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(147,51,234,0.1));
+            border: 2px solid #10b981;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .delivery-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        .delivery-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .benefits {
+            margin: 50px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(147,51,234,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #9333ea;
+        }
+
+        .benefit-icon {
+            font-size: 30px;
+        }
+
+        .benefit-text {
+            font-weight: 600;
+        }
+
+        .testimonials {
+            margin: 50px 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .testimonial-meta h4 {
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .verified {
+            color: #10b981;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .testimonial-text {
+            color: #e9d5ff;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .faq {
+            margin: 50px 0;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            margin-bottom: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: #c084fc;
+            line-height: 1.6;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, rgba(147,51,234,0.2), rgba(236,72,153,0.2));
+            border-radius: 30px;
+            margin: 50px 0;
+            border: 2px solid #9333ea;
+        }
+
+        .warning-box {
+            background: rgba(255,0,110,0.1);
+            border: 2px solid #ff006e;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .warning-title {
+            color: #ff006e;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .stock-counter {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+            font-size: 12px;
+            border-top: 1px solid rgba(147,51,234,0.2);
+        }
+
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .sec-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 3.5rem; }
+            .results-grid { grid-template-columns: 1fr 1fr; }
+            .benefits-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pulse-animation {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,0,110,0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(255,0,110,0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="urgency-bar">
+        ⚠️ ATENÇÃO: Últimas unidades com desconto de R$ 110,00 - Oferta válida por tempo limitado!
+    </div>
+
+    <div class="container">
+        
+        <section class="hero">
+            <span class="badge-destaque">✅ Aprovado pela ANVISA</span>
+            <h1>ELIMINE ATÉ 10KG EM 30 DIAS COM O PODER DO LIPO EXTREMO</h1>
+            <p class="subtitle">O único termogênico 100% natural com eficácia comprovada cientificamente</p>
+            
+            <div class="product-showcase">
+                <img src="https://i.ibb.co/wZnB4HY2/lipo-produto.jpg" alt="Lipo Extremo - Produto Original" class="product-img">
+                <div class="floating-badge badge-1">60<br>CAPS</div>
+                <div class="floating-badge badge-2">100%<br>NATURAL</div>
+            </div>
+
+            <div class="social-proof-bar">
+                <div class="stars">★★★★★</div>
+                <div class="proof-text">
+                    <strong>4.9/5</strong> baseado em <strong>12.847 avaliações</strong> | 
+                    <strong>+50.000</strong> pessoas já transformaram seus corpos
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="countdown-title">⏰ OFERTA EXPIRA EM:</div>
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span class="time-number" id="hours">04</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="minutes">32</span>
+                    <span class="time-label">Minutos</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-number" id="seconds">15</span>
+                    <span class="time-label">Segundos</span>
+                </div>
+            </div>
+            <div class="urgency-text">🔥 Apenas 17 unidades restantes neste valor!</div>
+        </section>
+
+        <section class="price-section">
+            <div class="price-label">Preço especial para você</div>
+            <div class="old-price">De R$ 350,00</div>
+            <div class="new-price">R$ 239,99</div>
+            <div class="installments">ou 12x de R$ 23,99 no cartão</div>
+            
+            <a href="https://app.coinzz.com.br/checkout/limpo-0" class="cta-button pulse-animation">
+                QUERO COMPRAR COM DESCONTO
+                <span class="cta-subtext">🚚 PAGUE SOMENTE NA ENTREGA - SEM RISCOS!</span>
+            </a>
+
+            <div class="guarantee-badge">
+                <span>🛡️</span>
+                <span>Garantia de 30 dias ou seu dinheiro de volta</span>
+            </div>
+        </section>
+
+        <section class="before-after">
+            <h2 class="section-title">RESULTADOS REAIS DE CLIENTES</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <img src="https://i.ibb.co/cKYyq7dT/resultado-1.jpg" alt="Resultado Silvia - 76kg para 64kg" class="result-img">
+                    <div class="result-info">
+                        <div class="result-name">Silvia M.</div>
+                        <div class="result-weight">76kg → 64kg (-12kg em 2 meses)</div>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <img src="https://i.ibb.co/ccFbhd3C/resultado-2.jpg" alt="Resultado Amanda - Vestido Verde" class="result-img">
+                    <div class="result-info">
+                        <div class="result-name">Amanda R.</div>
+                        <div class="result-weight">Perdeu 10kg em 30 dias</div>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <img src="https://i.ibb.co/nqJ0kcZb/resultado-3.jpg" alt="Resultado Carlos - 58 anos" class="result-img">
+                    <div class="result-info">
+                        <div class="result-name">Carlos T.</div>
+                        <div class="result-weight">58 anos - Eliminou gordura visceral</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery-proof">
+            <div class="delivery-title">✅ PRODUTO ENTREGUE COM SEGURANÇA</div>
+            <img src="https://i.ibb.co/PGDsFKQ3/entrega-silmara.jpg" alt="Prova de entrega - Cliente Silmara" class="delivery-img">
+            <p style="color: #e9d5ff; font-size: 1.1rem; margin-bottom: 10px;">
+                <strong>Silmara</strong> recebeu seus 3 potes em perfeitas condições!
+            </p>
+            <p style="color: #10b981; font-weight: 700;">
+                ✓ Embalagem lacrada ✓ Entrega rápida ✓ Produto original
+            </p>
+        </section>
+
+        <section class="benefits">
+            <h2 class="section-title">POR QUE O LIPO EXTREMO FUNCIONA?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <span class="benefit-icon">🔥</span>
+                    <span class="benefit-text">Acelera o metabolismo em até 3x mais rápido</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">⚡</span>
+                    <span class="benefit-text">Queima gordura localizada 24h por dia</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🍽️</span>
+                    <span class="benefit-text">Reduz o apetite e a vontade de comer doces</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">💪</span>
+                    <span class="benefit-text">Aumenta a energia e disposição</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🌿</span>
+                    <span class="benefit-text">Fórmula 100% natural sem efeitos colaterais</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">✅</span>
+                    <span class="benefit-text">Aprovado pela ANVISA e Ministério da Saúde</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2 class="section-title">O QUE NOSSOS CLIENTES DIZEM</h2>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">MS</div>
+                    <div class="testimonial-meta">
+                        <h4>Maria Santos</h4>
+                        <span class="verified">✓ Cliente Verificada - Comprou 2 unidades</span>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    "Gente, não acreditei quando entrei na balança depois de 30 dias! Perdi 10kg sem passar fome e sem academia. O produto chegou super rápido e o atendimento foi incrível. Já estou pedindo mais!"
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">SC</div>
+                    <div class="testimonial-meta">
+                        <h4>Silmara C.</h4>
+                        <span class="verified">✓ Cliente Verificada - Comprou 3 unidades</span>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    "Melhor investimento que fiz! Em 3 semanas minha barriga já estava bem menor. O melhor é que paguei só quando recebi, fiquei muito mais segura em comprar. Super recomendo!"
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="avatar">JF</div>
+                    <div class="testimonial-meta">
+                        <h4>João Ferreira</h4>
+                        <span class="verified">✓ Cliente Verificado - Comprou 1 unidade</span>
+                    </div>
+                </div>
+                <div class="testimonial-text">
+                    "Tenho 58 anos e já tinha desistido de emagrecer. O Lipo Extremo me deu uma nova chance! Perdi a barriga e ganhei disposição para brincar com meus netos. Produto top!"
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="stars" style="font-size: 30px;">★★★★★</div>
+                <p style="color: #c084fc; margin-top: 10px;">4.9 de 5 estrelas baseado em 12.847 avaliações</p>
+            </div>
+        </section>
+
+        <section class="warning-box">
+            <div class="warning-title">⚠️ ESTOQUE LIMITADO!</div>
+            <p>Devido à alta demanda, temos apenas <span class="stock-counter">17 unidades</span> disponíveis neste valor promocional.</p>
+            <p style="margin-top: 10px; font-size: 14px;">Última atualização: há 3 minutos</p>
+        </section>
+
+        <section class="faq">
+            <h2 class="section-title">PERGUNTAS FREQUENTES</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Como devo tomar o Lipo Extremo?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Tome 1 cápsula 30 minutos antes do café da manhã e outra 30 minutos antes do almoço, todos os dias. São 60 cápsulas para 30 dias de tratamento.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Tem efeitos colaterais?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Não! Por ser 100% natural, o Lipo Extremo não causa efeitos colaterais. É aprovado pela ANVISA e pode ser usado por homens e mulheres de qualquer idade.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Quanto tempo leva para chegar?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    O prazo médio de entrega é de 3 a 7 dias úteis dependendo da sua região. Você recebe o código de rastreio por e-mail assim que o pedido for enviado.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Posso pagar no cartão?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Sim! Aceitamos cartão de crédito (parcelamos em até 12x), PIX e boleto bancário. E lembre-se: você só paga quando receber o produto em casa!
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <h2 style="font-size: 2rem; margin-bottom: 20px;">NÃO PERCA ESSA OPORTUNIDADE!</h2>
+            <p style="color: #c084fc; margin-bottom: 30px; font-size: 1.1rem;">
+                Milhares de pessoas já transformaram seus corpos.<br>
+                Agora é a sua vez!
+            </p>
+
+            <div class="old-price" style="font-size: 1.2rem;">De R$ 350,00</div>
+            <div class="new-price" style="font-size: 3rem;">R$ 239,99</div>
+            <p style="color: #fbbf24; font-weight: 700; margin-bottom: 30px;">Economia de R$ 110,01!</p>
+
+            <a href="https://app.coinzz.com.br/checkout/limpo-0" class="cta-button pulse-animation">
+                SIM, QUERO EMAGRECER AGORA!
+                <span class="cta-subtext">🚚 PAGUE SOMENTE NA ENTREGA - ZERO RISCO!</span>
+            </a>
+
+            <div class="security-badges">
+                <div class="sec-badge">🔒 Site 100% Seguro</div>
+                <div class="sec-badge">✓ Entrega Garantida</div>
+                <div class="sec-badge">↩️ 30 Dias de Garantia</div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Lipo Extremo - Todos os direitos reservados</p>
+        <p style="margin-top: 10px;">Este site não é afiliado ao Facebook ou Instagram. Resultados podem variar de pessoa para pessoa.</p>
+        <p style="margin-top: 10px;">AVISA: 25351.XXXXXXX | Ministério da Saúde</p>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Stock counter animation
+        let stock = 17;
+        setInterval(() => {
+            if (stock > 3 && Math.random() > 0.7) {
+                stock--;
+                document.querySelector('.stock-counter').textContent = stock + ' unidades';
+                document.querySelector('.stock-counter').style.color = '#ff006e';
+                setTimeout(() => {
+                    document.querySelector('.stock-counter').style.color = '#fff';
+                }, 500);
+            }
+        }, 8000);
+    </script>
+
+</body>
+</html>
